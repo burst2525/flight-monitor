@@ -135,7 +135,8 @@ def run_check(config: dict, is_demo: bool = False, max_routes: int = 5):
                 else:
                     offers = checker.search_round_trip(origin, dest, dep_date, ret_date)
 
-                for offer in offers:
+                # 同じ日程の2番目・3番目の高い便を履歴に記録すると「最安値が売り切れた」と誤判定されるため、最安値(offers[0])のみを評価・記録する
+                for offer in offers[:1]:
                     price = offer["price"]
                     airline = offer.get("airline_name", "航空会社")
                     route_key = f"{origin}_{dest}_{dep_date}_{ret_date}"
